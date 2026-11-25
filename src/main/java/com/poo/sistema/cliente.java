@@ -1,0 +1,35 @@
+package com.poo.sistema;
+
+public class cliente extends persona{
+    private int cantVuelos;
+    private boolean emergencia;
+
+    public cliente(String nombre, int rut, int cantVuelos, boolean emergencia){
+        super(nombre,rut);
+        this.cantVuelos=cantVuelos;
+        this.emergencia=emergencia;
+    }
+    
+    public int getCantVuelos(){
+        return cantVuelos;
+    }
+
+    public boolean isEmergencia(){
+        return emergencia;
+    }
+
+    public void setEmergencia(boolean emergencia){
+        this.emergencia=emergencia;
+    }
+
+    public void sumarVuelo(){ //suma la cantidad de vuelos del cliente para poder aplicar en un futuro el descuento por vuelos>10
+        cantVuelos++;
+    } 
+
+    public boolean descuento(){
+        if (cantVuelos>10){
+            return true;
+        }
+        return false;        
+    }
+}
