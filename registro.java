@@ -1,6 +1,7 @@
 package com.poo.sistema;
 import java.util.ArrayList;
 
+// Guarda todos los datos del sistema
 public class registro {
     private ArrayList<destino> destinos;
     private ArrayList<vuelo> vuelos;
@@ -8,8 +9,9 @@ public class registro {
     private ArrayList<pasaje> pasajes;
     private ArrayList<encomienda> encomiendas;
     private ArrayList<venta> ventas;
-    private contador contador;
+    private contador contador; 
 
+    // Recibe los destinos y deja el resto de las listas vacias
     public registro(ArrayList<destino> destinos){
         this.destinos=destinos;
         this.vuelos=new ArrayList<>();
@@ -20,6 +22,7 @@ public class registro {
         this.contador=new contador();
     }
 
+    
     public ArrayList<destino> getDestinos(){
         return destinos;
     }
@@ -48,17 +51,20 @@ public class registro {
         return contador;
     }
 
+    // Agrega el cliente solo si su rut no esta registrado
     public void agregarCliente(cliente cliente){
         if (!buscador.existeCliente(this, cliente.getRut())){
             clientes.add(cliente);
         }
     }
 
+    // Agrega un vuelo y actualiza el contador
     public void agregarVuelo(vuelo vuelo){
         vuelos.add(vuelo);
         contador.sumarVuelo();
     }
 
+    // Agrega varios vuelos de una vez
     public void agregarVuelos(ArrayList<vuelo> lista){
         for (vuelo v:lista){
             agregarVuelo(v);
