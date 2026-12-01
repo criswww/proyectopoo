@@ -23,9 +23,9 @@ public class gerente extends persona{
         int cantidad=0;
         int suma=0;
         for (venta venta:ventas){
-            if (ventas.getFecha().equals(fecha)){//investigando vi que equals funciona para comparar si dicen lo mismo
+            if (venta.getFecha().equals(fecha)){//investigando vi que equals funciona para comparar si dicen lo mismo
                 cantidad++;                      //a diferencia de == que compara si son los mismos objetos
-                suma=suma+venta.getTotal()
+                suma=suma+venta.getTotal();
             }
         }
         return "ventas "+fecha+": "+cantidad+"vendidos, total: "+suma;

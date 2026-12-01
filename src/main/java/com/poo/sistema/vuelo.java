@@ -1,7 +1,6 @@
 package com.poo.sistema;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
+import java.time.LocalDate;
+import java.time.LocalTime;
  //integrantes: cristobal cisterna y enzo paulone
 public class vuelo {
     private destino destino;
@@ -13,14 +12,14 @@ public class vuelo {
     private int carga;
     private int asientosLibres; //este atributo lo hago para usarlo en el metodo de una manera mas facil
 
-    public vuelo(destino destino, avion avion, LocalDateTime fecha, LocalDateTime hora, boolean extraordinario, int carga, int asientosLibres){
+    public vuelo(destino destino, avion avion, LocalDate fecha, LocalTime hora, boolean extraordinario){
         this.destino=destino;
         this.avion=avion;
         this.fecha=fecha;
         this.hora=hora;
         this.extraordinario=extraordinario;
-        this.carga=carga;
-        this.asientosLibres=avion.getCapacidad();// lo mismo, es para el metodo
+        this.carga=0;
+        this.asientosLibres=avion.getCapacidad();// la cantidad de asientos depende del avion de referencia
         this.asientos= new asiento[avion.getCapacidad()];
         for (int i=0; i<asientos.length; i++){ //creo la lista aqui dentro porque dependiendo del avion es necesario cambiar la cantidad de asientos
             asientos[i]=new asiento(i+1);
@@ -35,11 +34,11 @@ public class vuelo {
         return avion;
     }
 
-    public LocalDateTime getFecha(){
+    public LocalDate getFecha(){
         return fecha;
     }
 
-    public LocalDateTime getHora(){
+    public LocalTime getHora(){
         return hora;
     }
 
@@ -63,7 +62,8 @@ public class vuelo {
         this.hora=hora;
     }
 
-    //metodos
+    //metodos (escribo esto para saber que de aqui en adelante estan los metodos
+    //         en caso de querer cambiar algo dentro)
 
     public int asientosDisp(){
         return asientosLibres;
@@ -79,5 +79,21 @@ public class vuelo {
             return true;
         }
         return false;
+    }
+
+    public boolean reservarAsiento(asiento asiento){
+        if(asiento.isDisp()){//consulta si el asiento en si esta disponiible
+            asiento.ocupado();//lo reserva dejandolo como ocupado
+            asientosLibres--; //descuenta alcontador de asientos libres
+            return true; //termina de consfirmar la reserva del asiento
+        }
+        return false;
+    }
+
+    public void cancelarAsiento(asiento asiento){
+        if (!asiento.isDisp()){ //como el metodo de consulta era isDisp se usa ! para referirse al caso contrario
+            asiento.libre(); //lo libera marcandolo como libre
+            asientosLibres++; //lo agrega al contador
+        }
     }
 }

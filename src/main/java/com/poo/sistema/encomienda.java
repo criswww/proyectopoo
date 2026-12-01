@@ -30,8 +30,8 @@ public class encomienda {
     }
 
     public int calcularPrecio(){
-        precio=kg*vuelo.getDestino().getPrecioKg();
-        return precio;
+        precioEnc=kg*vuelo.getDestino().getPrecioKg();
+        return precioEnc;
     }
 
     public boolean confirmar(){

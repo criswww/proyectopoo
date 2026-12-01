@@ -6,11 +6,10 @@ public class pasaje {
     private asiento asiento;
     private int precioAsiento;
 
-    public pasaje(vuelo vuelo, cliente cliente, asiento asiento, int precioAsiento){
+    public pasaje(vuelo vuelo, cliente cliente, asiento asiento){
         this.vuelo=vuelo;
         this.cliente=cliente;
         this.asiento=asiento;
-        this.precioAsiento=precioAsiento;
     }
 
     public vuelo getVuelo(){
@@ -30,27 +29,12 @@ public class pasaje {
     }
 
     public int calcularPrecio(){
-        precio=vuelo.getDestino().getPrecio();
-        return precio;
+        precioAsiento=vuelo.getDestino().getPrecio();
+        return precioAsiento;
     }
 
     public boolean confirmar(){
-        return vuelo.reserva(asiento.getNum());
+        return vuelo.reservarAsiento(asiento);
     }
 
-    public boolean reservarAsiento(asiento asiento){
-        if(asiento.isDisp()){
-            asiento.ocupado();
-            asientosLibres--;
-            return true;
-        }
-        return false;
-    }
-
-    public void cancelarAsiento(asiento asiento){
-        if (!asiento.isDisp()){
-            asiento.libre();
-            asientosLibres++;
-        }
-    }
 }

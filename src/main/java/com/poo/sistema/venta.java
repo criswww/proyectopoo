@@ -1,14 +1,12 @@
 package com.poo.sistema;
 
-import java.util.Date;
-
 public class venta {
-    private Date fecha;
+    private String fecha;
     private String mPago; //metodo d pago
     private double descuento;
     private int total;
 
-    public venta(Date fecha, String mPago, double descuento, int total){
+    public venta(String fecha, String mPago, double descuento){
         this.fecha=fecha;
         this.mPago=mPago;
         this.descuento=descuento;
