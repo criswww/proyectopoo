@@ -1,16 +1,16 @@
 package com.poo.sistema;
+//integrantes: crisutobal cisterna y enzo paulone
 
 public class encomienda {
     private vuelo vuelo;
     private cliente cliente;
     private int kg;
-    precio int precioEnc;
+    private int precioEnc;
 
     public encomienda(vuelo vuelo, cliente cliente, int kg){
         this.vuelo=vuelo;
         this.cliente=cliente;
         this.kg=kg;
-        calcularPrecio();
     }
 
     public vuelo getVuelo(){
@@ -25,12 +25,12 @@ public class encomienda {
         return kg;
     }
 
-    public int getPrecio(){
-        return precio;
+    public int getPrecioEnc(){
+        return precioEnc;
     }
 
     public int calcularPrecio(){
-        precio=(int)(kg*vuelo.getDestino().getPrecioEnc());
+        precio=kg*vuelo.getDestino().getPrecioKg();
         return precio;
     }
 

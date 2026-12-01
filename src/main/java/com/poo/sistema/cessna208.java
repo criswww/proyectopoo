@@ -3,7 +3,7 @@ package com.poo.sistema;
 
 public class cessna208 extends avion {
     public cessna208(){
-        super("cessna 208", 9, 1315)
+        super("cessna 208", 9, 1315);
     }
     
 }

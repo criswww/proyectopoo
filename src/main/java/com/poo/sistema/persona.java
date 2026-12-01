@@ -2,9 +2,9 @@ package com.poo.sistema;
 
 public abstract class persona {
     private String nombre;
-    private int rut;
+    private String rut;
 
-    public persona(String nombre, int rut){
+    public persona(String nombre, String rut){
         this.nombre=nombre;
         this.rut=rut;
     }
@@ -13,7 +13,7 @@ public abstract class persona {
         return nombre;
     }
 
-    public int getRut(){
+    public String getRut(){
         return rut;
     }
     

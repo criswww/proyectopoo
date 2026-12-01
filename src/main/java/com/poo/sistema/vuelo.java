@@ -2,12 +2,12 @@ package com.poo.sistema;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-
+ //integrantes: cristobal cisterna y enzo paulone
 public class vuelo {
     private destino destino;
     private avion avion;
-    private LocalDateTime fecha;
-    private LocalDateTime hora;
+    private LocalDate fecha;
+    private LocalTime hora;
     private boolean extraordinario; 
     private asiento[] asientos;
     private int carga;
@@ -27,7 +27,7 @@ public class vuelo {
         }
     }
 
-    public destino geDestino(){
+    public destino getDestino(){
         return destino;
     }
 
@@ -55,11 +55,11 @@ public class vuelo {
         return carga;
     }
 
-    public void setFecha(LocalDateTime fecha){
+    public void setFecha(LocalDate fecha){
         this.fecha=fecha;
     }
 
-    public void setHora(LocalDateTime hora){
+    public void setHora(LocalTime hora){
         this.hora=hora;
     }
 
@@ -73,7 +73,7 @@ public class vuelo {
         return avion.getCapacidadKg()-carga;
     }
 
-    public int agregarCarga(int kg){
+    public boolean agregarCarga(int kg){
         if  (kg<=cargaDisp()){
             carga+=kg;
             return true;

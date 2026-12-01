@@ -4,7 +4,7 @@ public class cliente extends persona{
     private int cantVuelos;
     private boolean emergencia;
 
-    public cliente(String nombre, int rut, int cantVuelos, boolean emergencia){
+    public cliente(String nombre, String rut, int cantVuelos, boolean emergencia){
         super(nombre,rut);
         this.cantVuelos=cantVuelos;
         this.emergencia=emergencia;

@@ -1,5 +1,7 @@
 package com.poo.sistema;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import com.poo.sistema.avion;
 import com.poo.sistema.cessna208;
@@ -24,9 +26,16 @@ public class infoVuelos {
         destinos.add(new destino("palqui",40000,12000));
         destinos.add(new destino("chaiten",50000,15000));
         destinos.add(new destino("santa barbara", 50000,15000));
-        return destinos
+        return destinos;
     }
     public static ArrayList<vuelo>cVuelos(ArrayList<destino>destino){
         ArrayList<vuelo> vuelos=new ArrayList<>();
+        LocalDate fecha=LocalDate.of(2026, 11, 30);
+        LocalTime hora=LocalTime.if(17,03);
+
+        for (destino destino:destinos){
+            vuelos.add(new vuelo(destino,cessna208(), fecha, hora, false));
+        }
+        return vuelos
     }
 }
