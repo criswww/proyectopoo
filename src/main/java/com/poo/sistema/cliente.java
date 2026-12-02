@@ -1,4 +1,5 @@
 package com.poo.sistema;
+//integrantes cristobal cisterna y enzo paulone
 
 public class cliente extends persona{
     private int cantVuelos;

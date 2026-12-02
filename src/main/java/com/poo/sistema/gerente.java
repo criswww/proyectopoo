@@ -1,4 +1,6 @@
 package com.poo.sistema;
+//integrantes cristobal cisterna y enzo paulone
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;

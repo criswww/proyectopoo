@@ -1,7 +1,9 @@
 package com.poo.sistema;
+//integrantes cristobal cisterna y enzo paulone
+
 import java.time.LocalDate;
 import java.time.LocalTime;
- //integrantes: cristobal cisterna y enzo paulone
+
 public class vuelo {
     private destino destino;
     private avion avion;

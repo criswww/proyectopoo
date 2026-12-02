@@ -1,5 +1,5 @@
 package com.poo.sistema;
-//integrante: Cristobal Cisterna y Enzo Paulone
+//integrantes cristobal cisterna y enzo paulone
 
 public class destino{
     private String nombre;

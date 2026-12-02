@@ -1,5 +1,5 @@
 package com.poo.sistema;
-//integrantes: crisutobal cisterna y enzo paulone
+//integrantes cristobal cisterna y enzo paulone
 
 public class encomienda {
     private vuelo vuelo;

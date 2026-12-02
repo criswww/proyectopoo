@@ -1,4 +1,5 @@
 package com.poo.sistema;
+//integrantes cristobal cisterna y enzo paulone
 
 public class asistente extends persona{
     private String usuario;
