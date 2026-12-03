@@ -12,7 +12,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-import com.poo.sistema.cliente;
 import com.poo.sistema.infoVuelos;
 import com.poo.sistema.registro;
 
@@ -28,10 +27,10 @@ public class App extends Application {
         ventana=stage;
         r=new registro(infoVuelos.cDestinos());
         r.agregarVuelos(infoVuelos.cVuelos(r.getDestinos()));
+        ventana.setTitle("aerochinquihue");
 
         login();
-        stage.setTitle("aerochinquihue");
-        stage.show();
+        ventana.show();
     }
 
     private void home(){
@@ -64,22 +63,35 @@ public class App extends Application {
     }
 
     private void login(){
+        Label titulo=new Label("aerochinquihue");
+        Label LUsuario=new Label("ingrese su usuario");
+        Label selPerfil=new Label("selccione perfil");
+
         TextField usuarioL=new TextField();
+        usuarioL.setPromptText("ingresse su nombre");
         ComboBox<String> comboPerfil=new ComboBox<>();
-        comboPerfil.getItems().addAll("Asistente","Gerente");
+        comboPerfil.getItems().addAll("asistente","gerente");
+        comboPerfil.setPromptText("seleccione un perfil");
+
         Button ingresar=new Button("ingresar");
         Label mensaje=new Label();
         
         ingresar.setOnAction(event->{
             if (usuarioL.getText().isEmpty()){
-                mensaje.setText("ingrese usuario");
-            } 
+                mensaje.setText("ingrese su usuario");
+            }
+            else if(comboPerfil.getValue()==null){
+                mensaje.setText("seleccione un perfil");
+            }
             else{
                 usuario=usuarioL.getText();
                 perfil=comboPerfil.getValue();
-                home();
             }
+            home();
         });
+
+        VBox layout=new VBox(10,titulo,LUsuario,usuarioL,selPerfil,comboPerfil,ingresar,mensaje);
+        ventana.setScene(new Scene(layout,400,350));
     }
 
     private VBox vista(String nombre){
