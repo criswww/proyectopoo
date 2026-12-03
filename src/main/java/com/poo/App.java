@@ -38,12 +38,13 @@ public class App extends Application {
         Button bPasajes=new Button("comprar pasajes");
         Button bEncomiendas=new Button("enviar encomienda");
         Button bVuelos=new Button("vuelos");
+        Button bDestinos=new Button("destinos");
         Button bClientes=new Button("clientes");
         Button bVentas=new Button("ventas");
         Button bGerente=new Button("gerente");
         Button bCerrar=new Button("cerrar sesion");
 
-        VBox menu=new VBox(10,bInicio,bPasajes,bEncomiendas,bVuelos,bClientes,bVentas,bGerente,bCerrar);
+        VBox menu=new VBox(10,bInicio,bPasajes,bEncomiendas,bVuelos,bDestinos,bClientes,bVentas,bGerente,bCerrar);
         
         BorderPane layout=new BorderPane();
         layout.setTop(new Label("aerochinquihue - "+usuario+" ("+perfil+")"));
@@ -54,6 +55,7 @@ public class App extends Application {
         bPasajes.setOnAction(event->{layout.setCenter(vista("comprar pasajes"));});
         bEncomiendas.setOnAction(event->{layout.setCenter(vista("enviar encomienda"));});
         bVuelos.setOnAction(event->{layout.setCenter(vista("vuelos"));});
+        bDestinos.setOnAction(event->{layout.setCenter(vista("destinos"));});
         bClientes.setOnAction(event->{layout.setCenter(vista("clientes"));});
         bVentas.setOnAction(event->{layout.setCenter(vista("ventas"));});
         bGerente.setOnAction(event->{layout.setCenter(vista("gerente"));});
@@ -86,8 +88,9 @@ public class App extends Application {
             else{
                 usuario=usuarioL.getText();
                 perfil=comboPerfil.getValue();
+                home();
             }
-            home();
+            
         });
 
         VBox layout=new VBox(10,titulo,LUsuario,usuarioL,selPerfil,comboPerfil,ingresar,mensaje);
@@ -97,6 +100,15 @@ public class App extends Application {
     private VBox vista(String nombre){
         if (nombre.equals("clientes")){
             return new vistaClientes(r).crear();
+        }
+        else if(nombre.equals("vuelos")){
+            return new vistaVuelos(r).crear();
+        }
+        else if(nombre.equals("destinos")){
+            return new vistaDestinos(r).crear();
+        }
+        else if(nombre.equals("gerente")){
+            return new wGerente(r).crear();
         }
         return new VBox(new Label(nombre));
     }        

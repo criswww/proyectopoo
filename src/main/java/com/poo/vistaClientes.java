@@ -62,13 +62,19 @@ public class vistaClientes {
     }
 
     private void buscarCliente(){
-        mensaje.setText("no se encuentra el rut digitado");
-        for(cliente c:r.getClientes()){
-            if(c.getRut().equals(rut.getText())){
-                nombre.setText(c.getNombre());
-                vuelos.setValue(c.getCantVuelos()+"");
-                emergencia.setSelected(c.isEmergencia());
-                mensaje.setText("cliente encontrado");
+       if(rut.getText().isEmpty()){
+        mensaje.setText("ingrese el rut del cliente");
+       }
+       else{
+            mensaje.setText("no se encuentra el rut digitado");
+
+            for(cliente c:r.getClientes()){
+                if(c.getRut().equals(rut.getText())){
+                    nombre.setText(c.getNombre());
+                    vuelos.setValue(c.getCantVuelos()+"");
+                    emergencia.setSelected(c.isEmergencia());
+                    mensaje.setText("encontrado");
+                }
             }
         }
     }
@@ -94,10 +100,27 @@ public class vistaClientes {
         }
     }
 
-    private void delCliente(){ //
-        qCliente(rut.getText());
-        mensaje.setText("cliente eliminado");
-        actListaC();
+    private void delCliente(){
+        if(rut.getText().isEmpty()){
+            mensaje.setText("ingrese el rut del cliente");
+        }
+        else{
+            boolean encontrado=false;
+            for(cliente c:r.getClientes()){
+                if(c.getRut().equals(rut.getText())){
+                    encontrado=true;
+                }
+            }
+
+            if (encontrado){
+                qCliente(rut.getText());
+                mensaje.setText("cliente eliminado");
+                actListaC();
+            }
+            else{
+            mensaje.setText("no se encuentra el cliente");
+            } 
+        }
     }
 
     private void qCliente(String rutS){
