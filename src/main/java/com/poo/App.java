@@ -45,6 +45,7 @@ public class App extends Application {
         Button bCerrar=new Button("cerrar sesion");
 
         VBox menu=new VBox(10,bInicio,bPasajes,bEncomiendas,bVuelos,bDestinos,bClientes,bVentas,bGerente,bCerrar);
+        menu.setAlignment(Pos.CENTER);
         
         BorderPane layout=new BorderPane();
         layout.setTop(new Label("aerochinquihue - "+usuario+" ("+perfil+")"));
@@ -62,6 +63,7 @@ public class App extends Application {
         bCerrar.setOnAction(event->{login();});
 
         ventana.setScene(new Scene(layout,900,500));
+        
     }
 
     private void login(){
@@ -70,7 +72,7 @@ public class App extends Application {
         Label selPerfil=new Label("selccione perfil");
 
         TextField usuarioL=new TextField();
-        usuarioL.setPromptText("ingresse su nombre");
+        usuarioL.setPromptText("ingrese su nombre");
         ComboBox<String> comboPerfil=new ComboBox<>();
         comboPerfil.getItems().addAll("asistente","gerente");
         comboPerfil.setPromptText("seleccione un perfil");
@@ -95,23 +97,34 @@ public class App extends Application {
 
         VBox layout=new VBox(10,titulo,LUsuario,usuarioL,selPerfil,comboPerfil,ingresar,mensaje);
         ventana.setScene(new Scene(layout,400,350));
+        layout.setAlignment(Pos.CENTER);
+        usuarioL.setMaxWidth(200);
+
     }
 
-    private VBox vista(String nombre){
-        if (nombre.equals("clientes")){
-            return new vistaClientes(r).crear();
-        }
-        else if(nombre.equals("vuelos")){
-            return new vistaVuelos(r).crear();
-        }
-        else if(nombre.equals("destinos")){
-            return new vistaDestinos(r).crear();
-        }
-        else if(nombre.equals("gerente")){
-            return new wGerente(r).crear();
-        }
-        return new VBox(new Label(nombre));
-    }        
+private VBox vista(String nombre){
+    if(nombre.equals("clientes")){
+        VBox contenido=new vistaClientes(r).crear();
+        contenido.setAlignment(Pos.CENTER);
+        return contenido;
+    }
+    else if(nombre.equals("vuelos")){
+        VBox contenido=new vistaVuelos(r).crear();
+        contenido.setAlignment(Pos.CENTER);
+        return contenido;
+    }
+    else if(nombre.equals("destinos")){
+        VBox contenido=new vistaDestinos(r).crear();
+        contenido.setAlignment(Pos.CENTER);
+        return contenido;
+    }
+    else if(nombre.equals("gerente")){
+        VBox contenido=new wGerente(r).crear();
+        contenido.setAlignment(Pos.CENTER);
+        return contenido;
+    }
+    return new VBox(new Label(nombre));
+}       
 
     public static void main(String[] args) {
         launch(args);
