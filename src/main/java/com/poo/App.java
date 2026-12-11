@@ -35,8 +35,10 @@ public class App extends Application {
 
     private void home(){
         Button bInicio=new Button("volver al inicio");
+        Button bGestionPasajes=new Button("gestion de pasajes");
         Button bPasajes=new Button("comprar pasajes");
         Button bEncomiendas=new Button("enviar encomienda");
+        Button bGestionEncomiendas=new Button("gestion de encomiendas");
         Button bVuelos=new Button("vuelos");
         Button bDestinos=new Button("destinos");
         Button bClientes=new Button("clientes");
@@ -44,8 +46,12 @@ public class App extends Application {
         Button bGerente=new Button("gerente");
         Button bCerrar=new Button("cerrar sesion");
 
-        VBox menu=new VBox(10,bInicio,bPasajes,bEncomiendas,bVuelos,bDestinos,bClientes,bVentas,bGerente,bCerrar);
+        VBox menu=new VBox(10,bInicio,bPasajes,bGestionPasajes,bEncomiendas,bGestionEncomiendas,bVuelos,bDestinos,bClientes,bVentas,bGerente,bCerrar);
         menu.setAlignment(Pos.CENTER);
+        //solo el gerente puede acceder a su menu
+if (!perfil.equals("gerente")){
+    menu.getChildren().remove(bGerente);
+}
         
         BorderPane layout=new BorderPane();
         layout.setTop(new Label("aerochinquihue - "+usuario+" ("+perfil+")"));
@@ -54,7 +60,9 @@ public class App extends Application {
 
         bInicio.setOnAction(event->{layout.setCenter(vista("inicio"));});
         bPasajes.setOnAction(event->{layout.setCenter(vista("comprar pasajes"));});
+        bGestionPasajes.setOnAction(event->{layout.setCenter(vista("gestion de pasajes"));});
         bEncomiendas.setOnAction(event->{layout.setCenter(vista("enviar encomienda"));});
+        bGestionEncomiendas.setOnAction(event->{layout.setCenter(vista("gestion de encomiendas"));});
         bVuelos.setOnAction(event->{layout.setCenter(vista("vuelos"));});
         bDestinos.setOnAction(event->{layout.setCenter(vista("destinos"));});
         bClientes.setOnAction(event->{layout.setCenter(vista("clientes"));});
@@ -118,11 +126,39 @@ private VBox vista(String nombre){
         contenido.setAlignment(Pos.CENTER);
         return contenido;
     }
-    else if(nombre.equals("gerente")){
-        VBox contenido=new wGerente(r).crear();
-        contenido.setAlignment(Pos.CENTER);
-        return contenido;
+else if(nombre.equals("gerente")){
+    if (!perfil.equals("gerente")){
+        return new VBox(new Label("acceso no permitido"));
     }
+    VBox contenido=new wGerente(r).crear();
+    contenido.setAlignment(Pos.CENTER);
+    return contenido;
+}
+else if(nombre.equals("comprar pasajes")){
+    VBox contenido=new wPasaje().crear(r,usuario,perfil);
+    contenido.setAlignment(Pos.CENTER);
+    return contenido;
+}
+else if(nombre.equals("enviar encomienda")){
+    VBox contenido=new wEncomienda().crear(r,usuario,perfil);
+    contenido.setAlignment(Pos.CENTER);
+    return contenido;
+}
+else if(nombre.equals("gestion de pasajes")){
+    VBox contenido=new wGestionPasajes(r).crear();
+    contenido.setAlignment(Pos.CENTER);
+    return contenido;
+}
+else if(nombre.equals("gestion de encomiendas")){
+    VBox contenido=new wGestionEncomiendas(r).crear();
+    contenido.setAlignment(Pos.CENTER);
+    return contenido;
+}
+else if(nombre.equals("ventas")){
+    VBox contenido=new vistaVentas(r).crear();
+    contenido.setAlignment(Pos.CENTER);
+    return contenido;
+}
     return new VBox(new Label(nombre));
 }       
 

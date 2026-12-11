@@ -68,9 +68,51 @@ public class wGerente {
                 mensaje.setText("vuelo extraordinario creado");
             }
         });
+        TextField descuento=new TextField();
+descuento.setPromptText("porcentaje de descuento");
 
+Button aplicar=new Button("aplicar descuento");
+
+aplicar.setOnAction(event->{
+    try{
+        double d=Double.parseDouble(descuento.getText());
+
+        if(d>=0 && d<=100){
+            r.setDescGerente(d);
+            mensaje.setText("descuento aplicado: "+d+"%");
+        }
+        else{
+            mensaje.setText("ingrese un descuento entre 0 y 100");
+        }
+    }
+    catch(NumberFormatException e){
+        mensaje.setText("ingrese un numero valido");
+    }
+});
+TextField fechaVentas=new TextField();
+fechaVentas.setPromptText("fecha |aaaa-mm-dd|");
+
+Button consultar=new Button("consultar ventas");
+Label resumen=new Label();
+
+consultar.setOnAction(event->{
+    if(fechaVentas.getText().isEmpty()){
+        resumen.setText("ingrese una fecha");
+    }
+    else{
+        gerente g=new gerente("gerente","","gerente");
+        resumen.setText(g.resVentas(r.getVentas(),fechaVentas.getText()));
+    }
+});
         VBox layout=new VBox(10,titulo,new Label("destino"),comboDestino,new Label("fecha: "),fecha,new Label("hora: "),hora,crear,mensaje);
+        layout.getChildren().add(new Label("descuento especial"));
+layout.getChildren().add(descuento);
+layout.getChildren().add(aplicar);
 
+layout.getChildren().add(new Label("consulta de ventas diarias"));
+layout.getChildren().add(fechaVentas);
+layout.getChildren().add(consultar);
+layout.getChildren().add(resumen);
         return layout;
     }
 }

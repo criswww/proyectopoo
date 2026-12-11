@@ -10,6 +10,7 @@ public class registro {
     private ArrayList<pasaje> pasajes;
     private ArrayList<encomienda> encomiendas;
     private ArrayList<venta> ventas;
+    private double descGerente=0;
 
     public registro(ArrayList<destino> destinos){
         this.destinos=destinos;
@@ -70,4 +71,11 @@ public class registro {
             agregarVuelo(v);
         }
     }
+    public double getDescGerente(){
+    return descGerente;
+}
+
+public void setDescGerente(double descuento){
+    descGerente=descuento;
+}
 }
