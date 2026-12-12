@@ -4,6 +4,7 @@ import com.poo.sistema.asistente;
 import com.poo.sistema.cliente;
 import com.poo.sistema.registro;
 import com.poo.sistema.ventaEncomiendas;
+import com.poo.sistema.descuentos;
 import com.poo.sistema.vuelo;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
@@ -30,12 +31,37 @@ public class wEncomienda {
             comboVuelo.getItems().add(textoVuelo(v));
         }
 
-        comboVuelo.setOnAction(event->{
-            vuelo v=buscarVuelo(r,comboVuelo.getValue());
-            if(v!=null){
-                info.setText("$"+v.getDestino().getPrecioKg()+" x Kg / carga disponible: "+v.cargaDisp()+" kg");
+        Runnable actualizarPrecio=()->{
+    vuelo v=buscarVuelo(r,comboVuelo.getValue());
+
+    if(v!=null && comboKg.getValue()!=null){
+        cliente cSeleccionado=null;
+
+        for(cliente c:r.getClientes()){
+            if(c.getRut().equals(rut.getText())){
+                cSeleccionado=c;
             }
-        });
+        }
+
+        if(cSeleccionado==null){
+            cSeleccionado=new cliente(nombre.getText(),rut.getText(),0,false);
+        }
+
+        int kg=Integer.parseInt(comboKg.getValue());
+
+        int total=descuentos.cotizarEncomienda(v,cSeleccionado,kg,r.getDescGerente());
+
+        info.setText("total: $"+total+" / carga disponible: "+v.cargaDisp()+" kg");
+    }
+};
+
+comboVuelo.setOnAction(event->actualizarPrecio.run());
+
+comboKg.setOnAction(event->actualizarPrecio.run());
+
+rut.textProperty().addListener((obs,anterior,nuevo)->{
+    actualizarPrecio.run();
+});
 
         confirmar.setOnAction(event->{
             if(rut.getText().isEmpty()){
@@ -68,11 +94,11 @@ public class wEncomienda {
                 }
 
                 asistente asis=new asistente(usuario,"", usuario);
-                boolean resultado=ventaEncomiendas.vender(r, asis, vSeleccionado,cSeleccionado, kg, LocalDate.now()+"",mPago.getText(),0);
+                boolean resultado=ventaEncomiendas.vender(r, asis, vSeleccionado,cSeleccionado, kg, LocalDate.now()+"",mPago.getText(),r.getDescGerente());
 
                 if(resultado){
                     mensaje.setText("encomienda registrado correctamente");
-                    info.setText("$"+vSeleccionado.getDestino().getPrecioKg()+" por kg/carga disponible: "+vSeleccionado.cargaDisp()+" kg");
+                actualizarPrecio.run();
                 }
                 else{
                     mensaje.setText("no se pudo registrar el envio, revise la carga disponible");

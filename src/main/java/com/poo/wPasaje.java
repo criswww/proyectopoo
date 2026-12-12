@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import com.poo.sistema.asiento;
 import com.poo.sistema.asistente;
 import com.poo.sistema.cliente;
+import com.poo.sistema.descuentos;
 import com.poo.sistema.destino;
 import com.poo.sistema.infoVuelos;
 import com.poo.sistema.registro;
@@ -46,13 +47,47 @@ public class wPasaje {
         comboVuelo.setOnAction(event->{
             vuelo v=buscarVuelo(r,comboVuelo.getValue());
             if(v!=null){
-                precio.setText("$"+v.getDestino().getPrecio());
+                cliente cSeleccionado=null;
+
+for(cliente c:r.getClientes()){
+    if(c.getRut().equals(rut.getText())){
+        cSeleccionado=c;
+    }
+}
+
+if(cSeleccionado==null){
+    cSeleccionado=new cliente(nombre.getText(),rut.getText(),0,false);
+}
+
+int total=descuentos.cotizarPasaje(v,cSeleccionado,r.getDescGerente());
+
+precio.setText("$"+total);
                 llenarAsientos(v,comboAsiento);
             }
         });
     
     
-    
+    rut.textProperty().addListener((obs, anterior, nuevo)->{
+    vuelo v=buscarVuelo(r,comboVuelo.getValue());
+
+    if(v!=null){
+        cliente cSeleccionado=null;
+
+        for(cliente c:r.getClientes()){
+            if(c.getRut().equals(rut.getText())){
+                cSeleccionado=c;
+            }
+        }
+
+        if(cSeleccionado==null){
+            cSeleccionado=new cliente(nombre.getText(),rut.getText(),0,false);
+        }
+
+        int total=descuentos.cotizarPasaje(v,cSeleccionado,r.getDescGerente());
+
+        precio.setText("$"+total);
+    }
+});
         confirmar.setOnAction(event->{
             if (rut.getText().isEmpty()){
             mensaje.setText("ingrese su rut");
@@ -93,7 +128,7 @@ public class wPasaje {
                 }
 
                 asistente asis=new asistente(usuario, "", usuario);
-                boolean resultado=ventaPasajes.vender(r, asis, vSeleccionado, cSeleccionado, numAsiento, LocalDate.now()+"", mPago.getText(),0);
+                boolean resultado=ventaPasajes.vender(r, asis, vSeleccionado, cSeleccionado, numAsiento, LocalDate.now()+"", mPago.getText(),r.getDescGerente());
                 
                 if(resultado){
                     mensaje.setText("pasaje comprado correctamente");
