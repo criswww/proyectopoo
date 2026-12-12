@@ -2,6 +2,7 @@ package com.poo.sistema;
 //integrantes cristobal cisterna y enzo paulone
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ArrayList;
 
 public class buscador {
@@ -24,6 +25,17 @@ public class buscador {
                         lista.add(v);
                     }
                 }
+            }
+        }
+        return lista;
+    }
+
+    public static ArrayList<vuelo> vuelosDisponibles(registro registro, String nombreDestino, LocalDate fecha, LocalTime hora){
+        ArrayList<vuelo> lista=new ArrayList<>();
+        //uso la busqueda de arriba pq ya revisa el destino el dia y si quedan asientos
+        for (vuelo v:vuelosDisponibles(registro, nombreDestino, fecha)){
+            if (v.getHora().equals(hora)){
+                lista.add(v); //aca meto solo los que salen a esa hora
             }
         }
         return lista;

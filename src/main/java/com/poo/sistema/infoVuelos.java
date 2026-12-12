@@ -23,12 +23,18 @@ public class infoVuelos {
         return destinos;
     }
     public static ArrayList<vuelo>cVuelos(ArrayList<destino>destinos){
-        ArrayList<vuelo> vuelos=new ArrayList<>();
-        LocalDate fecha=LocalDate.of(2026, 11, 30);
-        LocalTime hora=LocalTime.of(17,03);
+        return cVuelos(destinos, LocalDate.now()); //aca saco la fecha de hoy pa cargar los vuelos
+    }
 
-        for (destino d:destinos){
-            vuelos.add(new vuelo(d,new cessna208(), fecha, hora, false));
+    public static ArrayList<vuelo>cVuelos(ArrayList<destino>destinos, LocalDate fecha){
+        ArrayList<vuelo> vuelos=new ArrayList<>();
+        int hora=7; //dejo el primero a las 7 pa las pruebas
+        for (destino d:destinos){ //voy creando un vuelo por cada destino
+            vuelos.add(new vuelo(d,new cessna208(), fecha, LocalTime.of(hora,0), false));
+            hora++;
+            if (hora==20){ //si quedan destinos parto de las 7 otra vez
+                hora=7;
+            }
         }
         return vuelos;
     }

@@ -67,7 +67,27 @@ public class registro {
 
     public void agregarVuelos(ArrayList<vuelo> lista){
         for (vuelo v:lista){
-            agregarVuelo(v);
+            if (v.isExtraordinario()){
+                agregarVuelo(v);
+            }
+            else if (!existeVueloRegular(v)){
+                agregarVuelo(v); //si no estaba lo guardo, asi no pierdo los asientos que ya se reservaron
+            }
         }
+    }
+
+    private boolean existeVueloRegular(vuelo nuevo){
+        for (vuelo v:vuelos){
+            if (!v.isExtraordinario()){ //los extra van aparte asi que no los cuento aca
+                if (v.getFecha().equals(nuevo.getFecha())){
+                    if (v.getHora().equals(nuevo.getHora())){
+                        if (v.getDestino().getNombre().equals(nuevo.getDestino().getNombre())){
+                            return true; //si las 3 cosas coinciden es pq ya estaba guardado
+                        }
+                    }
+                }
+            }
+        }
+        return false;
     }
 }
