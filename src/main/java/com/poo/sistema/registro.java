@@ -76,7 +76,6 @@ public class registro {
             }
         }
     }
-HEAD
 
     private boolean existeVueloRegular(vuelo nuevo){
         for (vuelo v:vuelos){
@@ -92,14 +91,11 @@ HEAD
         }
         return false;
     }
-}
-
     public double getDescGerente(){
-    return descGerente;
-}
+        return descGerente;
+    }
 
-public void setDescGerente(double descuento){
-    descGerente=descuento;
+    public void setDescGerente(double descuento){
+        descGerente=descuento;
+    }
 }
-}
-origin/main
