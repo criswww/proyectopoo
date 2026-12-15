@@ -23,6 +23,7 @@ public class wGestionPasajes {
     public VBox crear(){
         lista=new Label();
         comboPasaje=new ComboBox<>();
+        comboPasaje.setPromptText("seleccione un pasaje");
         mensaje=new Label();
         Button cancelar=new Button("cancelar pasaje");
 
@@ -48,6 +49,9 @@ public class wGestionPasajes {
                 if(gestionPasajes.cancelar(r,i)){
                     mensaje.setText("pasaje cancelado");
                 }
+                else{
+                    mensaje.setText("no se pudo cancelar el pasaje");
+                }
                 actualizar();
                 return;
             }
@@ -57,7 +61,7 @@ public class wGestionPasajes {
     private void actualizar(){
         String tx="";
         comboPasaje.getItems().clear();
-        comboPasaje.setValue("");
+        comboPasaje.setValue(null); //borro la seleccion porque la lista cambia al cancelar
         for(int i=0;i<r.getPasajes().size();i++){
             tx=tx+txPasaje(i)+"\n";
             comboPasaje.getItems().add(txPasaje(i));

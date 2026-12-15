@@ -1,0 +1,13 @@
+[1mdiff --git a/src/main/java/com/poo/vistaClientes.java b/src/main/java/com/poo/vistaClientes.java[m
+[1mindex 81eea42..6c0cfce 100644[m
+[1m--- a/src/main/java/com/poo/vistaClientes.java[m
+[1m+++ b/src/main/java/com/poo/vistaClientes.java[m
+[36m@@ -89,7 +89,7 @@[m [mpublic class vistaClientes {[m
+         else{ [m
+             qCliente(rut.getText()); //llamamos a este metodo antes de y sirve para guardar/editar los datos de los clientes si es que ya existen borrando sus datos anteriores[m
+             int cant=0; //en esta variable ira la cantidad de vuelos del cliente[m
+[31m-            for(int i=0;i<=50;i++){  //la idea de este for es para igualar el numero seleccionado en la combobox. como el valor de la CBx es string, con este for lo [m
+[32m+[m[32m            for(int i=0;i<=50;i++){  //la idea de este for es para igualar el numero seleccionado en la combobox como el valor de la CBx es string con este for lo[m[41m [m
+                 if((i+"").equals(vuelos.getValue())){ //se evalua con el equal el numero de i y si coincide (al irse sumando llegara al valor deseado) con el texto de la CBx[m
+                     cant=i; //guardamos el numero en cant para asi pasar de string a int[m
+                 }[m

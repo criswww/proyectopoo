@@ -12,6 +12,10 @@ public class gestionPasajes {
         }
         pasaje pasaje=registro.getPasajes().get(posicion);
         pasaje.getVuelo().cancelarAsiento(pasaje.getAsiento());
+        pasaje.getCliente().restarVuelo();
+        if (pasaje.getVenta()!=null){
+            registro.getVentas().remove(pasaje.getVenta()); //ya no tiene que salir en el total vendido
+        }
         registro.getPasajes().remove(posicion);
         return true;
     }

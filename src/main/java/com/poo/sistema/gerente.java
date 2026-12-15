@@ -20,6 +20,33 @@ public class gerente extends persona{
         vuelo vuelo=new vuelo(destino, avion, fecha, hora, true);
         return vuelo;
     }
+
+    public boolean autorizarDescuento(registro r, String rut, double porcentaje){
+        if (!r.existeCliente(rut)){
+            return false;
+        }
+        if (porcentaje>=0){
+            if (porcentaje<=100){
+                r.setDescGerente(rut,porcentaje); //queda listo pa la siguiente venta de ese cliente
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public String resVuelos(ArrayList<vuelo> vuelos, LocalDate fecha){
+        int cant=0;
+        int asientos=0;
+        int carga=0;
+        for (vuelo v:vuelos){
+            if (v.getFecha().equals(fecha)){ //sumo la disponibilidad de los vuelos de ese dia
+                cant++;
+                asientos=asientos+v.asientosDisp();
+                carga=carga+v.cargaDisp();
+            }
+        }
+        return "vuelos: "+cant+", asientos libres: "+asientos+", carga libre: "+carga+" kg";
+    }
     
     public String resVentas(ArrayList<venta> ventas, String fecha){
         int cantidad=0;
@@ -30,6 +57,6 @@ public class gerente extends persona{
                 suma=suma+venta.getTotal();
             }
         }
-        return "ventas "+fecha+": "+cantidad+"vendidos, total: "+suma;
+        return "ventas "+fecha+": "+cantidad+" vendidos, total: "+suma;
     }
 }

@@ -14,6 +14,10 @@ public abstract class persona {
         return nombre;
     }
 
+    public void setNombre(String nombre){
+        this.nombre=nombre; //asi puedo cambiar el nombre sin armar otra persona
+    }
+
     public String getRut(){
         return rut;
     }

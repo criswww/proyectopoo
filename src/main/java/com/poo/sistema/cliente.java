@@ -15,6 +15,16 @@ public class cliente extends persona{
         return cantVuelos;
     }
 
+    public void setCantVuelos(int cantVuelos){
+        this.cantVuelos=cantVuelos;
+    }
+
+    public void restarVuelo(){
+        if (cantVuelos>0){ //al cancelar devuelvo el vuelo que se habia sumado
+            cantVuelos--;
+        }
+    }
+
     public boolean isEmergencia(){
         return emergencia;
     }

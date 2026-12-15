@@ -14,6 +14,8 @@ import javafx.stage.Stage;
 
 import com.poo.sistema.infoVuelos;
 import com.poo.sistema.registro;
+import com.poo.sistema.vuelo;
+import java.time.LocalDate;
 
 public class App extends Application {
 
@@ -34,7 +36,7 @@ public class App extends Application {
     }
 
     private void home(){
-        Button bInicio=new Button("volver al inicio");
+        Button bInicio=new Button("inicio");
         Button bGestionPasajes=new Button("gestion de pasajes");
         Button bPasajes=new Button("comprar pasajes");
         Button bEncomiendas=new Button("enviar encomienda");
@@ -48,17 +50,16 @@ public class App extends Application {
 
         VBox menu=new VBox(10,bInicio,bPasajes,bGestionPasajes,bEncomiendas,bGestionEncomiendas,bVuelos,bDestinos,bClientes,bVentas,bGerente,bCerrar);
         menu.setAlignment(Pos.CENTER);
-        //solo el gerente puede acceder a su menu
-if (!perfil.equals("gerente")){
-    menu.getChildren().remove(bGerente);
-}
+        if (!perfil.equals("gerente")){
+            menu.getChildren().remove(bGerente); //el asistente no usa ese menu
+        }
         
         BorderPane layout=new BorderPane();
         layout.setTop(new Label("aerochinquihue - "+usuario+" ("+perfil+")"));
         layout.setLeft(menu);
-        layout.setCenter(vista("inicio"));
+        layout.setCenter(inicio(layout));
 
-        bInicio.setOnAction(event->{layout.setCenter(vista("inicio"));});
+        bInicio.setOnAction(event->{layout.setCenter(inicio(layout));});
         bPasajes.setOnAction(event->{layout.setCenter(vista("comprar pasajes"));});
         bGestionPasajes.setOnAction(event->{layout.setCenter(vista("gestion de pasajes"));});
         bEncomiendas.setOnAction(event->{layout.setCenter(vista("enviar encomienda"));});
@@ -68,16 +69,48 @@ if (!perfil.equals("gerente")){
         bClientes.setOnAction(event->{layout.setCenter(vista("clientes"));});
         bVentas.setOnAction(event->{layout.setCenter(vista("ventas"));});
         bGerente.setOnAction(event->{layout.setCenter(vista("gerente"));});
-        bCerrar.setOnAction(event->{login();});
+        bCerrar.setOnAction(event->{
+            usuario="";
+            perfil="";
+            login(); //volvemos al ingreso con el mismo registro en memoria
+        });
 
         ventana.setScene(new Scene(layout,900,500));
         
     }
 
+    private VBox inicio(BorderPane layout){
+        Label sesion=new Label("sesion activa: "+usuario+" / "+perfil);
+        Button pasajes=new Button("reservar pasaje");
+        Button encomiendas=new Button("enviar encomienda");
+        Button vuelos=new Button("ver vuelos");
+        pasajes.setOnAction(event->{layout.setCenter(vista("comprar pasajes"));});
+        encomiendas.setOnAction(event->{layout.setCenter(vista("enviar encomienda"));});
+        vuelos.setOnAction(event->{layout.setCenter(vista("vuelos"));});
+
+        String tx="";
+        int cant=0;
+        for(vuelo v:r.getVuelos()){
+            if(v.getFecha().equals(LocalDate.now())){
+                if(cant<5){ //muestro hasta 5 aca, la lista entera esta en vuelos
+                    tx=tx+v.getHora()+" / "+v.getDestino().getNombre()+" / "+v.asientosDisp()+" asientos / "+v.cargaDisp()+" kg\n";
+                    cant++;
+                }
+            }
+        }
+        if(tx.isEmpty()){
+            tx="no hay vuelos cargados para hoy";
+        }
+        VBox contenido=new VBox(10,new Label("inicio"),sesion,new HBox(10,pasajes,encomiendas,vuelos),
+                new Label("vuelos de hoy"),new Label(tx));
+        contenido.setAlignment(Pos.CENTER);
+        return contenido;
+    }
+
     private void login(){
         Label titulo=new Label("aerochinquihue");
         Label LUsuario=new Label("ingrese su usuario");
-        Label selPerfil=new Label("selccione perfil");
+        Label selPerfil=new Label("seleccione perfil");
 
         TextField usuarioL=new TextField();
         usuarioL.setPromptText("ingrese su nombre");
@@ -95,6 +128,9 @@ if (!perfil.equals("gerente")){
             else if(comboPerfil.getValue()==null){
                 mensaje.setText("seleccione un perfil");
             }
+            else if(!acceso(usuarioL.getText(),comboPerfil.getValue())){
+                mensaje.setText("use asistente01 o gerente01 con el perfil correspondiente");
+            }
             else{
                 usuario=usuarioL.getText();
                 perfil=comboPerfil.getValue();
@@ -108,6 +144,14 @@ if (!perfil.equals("gerente")){
         layout.setAlignment(Pos.CENTER);
         usuarioL.setMaxWidth(200);
 
+    }
+
+    private boolean acceso(String nombre, String tipo){
+        //las dos cuentas de la maqueta son pa probar los perfiles
+        if(tipo.equals("gerente")){
+            return nombre.equals("gerente01");
+        }
+        return nombre.equals("asistente01");
     }
 
 private VBox vista(String nombre){

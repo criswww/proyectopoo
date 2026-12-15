@@ -23,6 +23,7 @@ public class wGestionEncomiendas {
     public VBox crear(){
         lista=new Label();
         comboEncomienda=new ComboBox<>();
+        comboEncomienda.setPromptText("seleccione una encomienda");
         mensaje=new Label();
         Button cancelar=new Button("cancelar encomienda");
 
@@ -48,6 +49,9 @@ public class wGestionEncomiendas {
                 if(gestionEncomiendas.cancelar(r,i)){
                     mensaje.setText("encomienda cancelada");
                 }
+                else{
+                    mensaje.setText("no se pudo cancelar la encomienda");
+                }
                 actualizar();
                 return;
             }
@@ -57,7 +61,7 @@ public class wGestionEncomiendas {
     private void actualizar(){
         String tx="";
         comboEncomienda.getItems().clear();
-        comboEncomienda.setValue("");
+        comboEncomienda.setValue(null); //borro la seleccion porque la lista cambia al cancelar
         for(int i=0;i<r.getEncomiendas().size();i++){
             tx=tx+txEncomienda(i)+"\n";
             comboEncomienda.getItems().add(txEncomienda(i));

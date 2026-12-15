@@ -1,21 +1,11 @@
 package com.poo;
 //integrantes cristobal cisterna y enzo paulone
 
-import com.poo.sistema.registro;
-import com.poo.sistema.destino;
-
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
-import javafx.scene.layout.VBox;
-
 import java.time.LocalDate;
 import java.time.LocalTime;
-import com.poo.sistema.gerente;
-import com.poo.sistema.avion;
-import com.poo.sistema.cessna208;
-import com.poo.sistema.vuelo;
+import com.poo.sistema.*;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
 
 public class wGerente {
     private registro r;
@@ -25,94 +15,97 @@ public class wGerente {
     }
 
     public VBox crear(){
-        Label titulo=new Label("gestion de gerente");
+        gerente g=new gerente("gerente","","gerente");
         Label mensaje=new Label();
-
         ComboBox<String> comboDestino=new ComboBox<>();
-
         for(destino d:r.getDestinos()){
             comboDestino.getItems().add(d.getNombre());
         }
-
-        TextField fecha=new TextField();
-        fecha.setPromptText("fecha |aaaa-mm-dd");
-
-        TextField hora=new TextField();
-        hora.setPromptText("hora |HH:MM|");
+        ComboBox<LocalDate> fecha=new ComboBox<>();
+        fecha.getItems().add(LocalDate.now());
+        for(vuelo v:r.getVuelos()){
+            boolean existe=false;
+            for(LocalDate dia:fecha.getItems()){
+                if(dia.equals(v.getFecha())){
+                    existe=true;
+                }
+            }
+            if(!existe){
+                fecha.getItems().add(v.getFecha());
+            }
+        }
+        fecha.setValue(LocalDate.now()); //parto mostrando los vuelos de hoy
+        ComboBox<Integer> hora=new ComboBox<>();
+        ComboBox<Integer> minuto=new ComboBox<>();
+        for(int i=0;i<24;i++){
+            hora.getItems().add(i);
+        }
+        for(int i=0;i<60;i++){
+            minuto.getItems().add(i);
+        }
+        hora.setValue(8);
+        minuto.setValue(0);
+        ComboBox<String> modelo=new ComboBox<>();
+        modelo.getItems().addAll("Cessna 208","Cessna 310","LET 410");
+        modelo.setValue("Cessna 208");
 
         Button crear=new Button("crear vuelo extraordinario");
         crear.setOnAction(event->{
-            if (comboDestino.getValue()==null){
+            if(comboDestino.getValue()==null){
                 mensaje.setText("seleccione un destino");
             }
-            else if(fecha.getText().isEmpty()){
-                mensaje.setText("ingrese una fecha");
-            }
-            else if(hora.getText().isEmpty()){
-                mensaje.setText("ingrese una hora");
-            }
             else{
-                destino destinoSel=null;
                 for(destino d:r.getDestinos()){
                     if(d.getNombre().equals(comboDestino.getValue())){
-                        destinoSel=d;
+                        avion a=new cessna208();
+                        if(modelo.getValue().equals("Cessna 310")){
+                            a=new cessna310();
+                        }
+                        else if(modelo.getValue().equals("LET 410")){
+                            a=new let410();
+                        }
+                        r.agregarVuelo(g.vueloEx(d,a,fecha.getValue(),LocalTime.of(hora.getValue(),minuto.getValue())));
+                        mensaje.setText("vuelo extraordinario creado");
                     }
                 }
-            
-
-                gerente g=new gerente("gerente", "", "gerente");
-
-                vuelo nuevo=g.vueloEx(destinoSel, new cessna208(), LocalDate.parse(fecha.getText()),LocalTime.parse(hora.getText()));
-
-                r.agregarVuelo(nuevo);
-                mensaje.setText("vuelo extraordinario creado");
             }
         });
-        TextField descuento=new TextField();
-descuento.setPromptText("porcentaje de descuento");
 
-Button aplicar=new Button("aplicar descuento");
-
-aplicar.setOnAction(event->{
-    try{
-        double d=Double.parseDouble(descuento.getText());
-
-        if(d>=0 && d<=100){
-            r.setDescGerente(d);
-            mensaje.setText("descuento aplicado: "+d+"%");
+        TextField rut=new TextField();
+        rut.setPromptText("rut del cliente");
+        ComboBox<Integer> descuento=new ComboBox<>();
+        for(int i=0;i<=100;i++){
+            descuento.getItems().add(i);
         }
-        else{
-            mensaje.setText("ingrese un descuento entre 0 y 100");
-        }
-    }
-    catch(NumberFormatException e){
-        mensaje.setText("ingrese un numero valido");
-    }
-});
-TextField fechaVentas=new TextField();
-fechaVentas.setPromptText("fecha |aaaa-mm-dd|");
+        descuento.setValue(0);
+        Button aplicar=new Button("autorizar descuento");
+        aplicar.setOnAction(event->{
+            if(g.autorizarDescuento(r,rut.getText(),descuento.getValue())){
+                mensaje.setText("descuento de "+descuento.getValue()+"% para el rut "+rut.getText());
+            }
+            else{
+                mensaje.setText("ingrese el rut de un cliente registrado");
+            }
+        });
 
-Button consultar=new Button("consultar ventas");
-Label resumen=new Label();
+        CheckBox emergencia=new CheckBox("estado de emergencia");
+        emergencia.setSelected(r.isEstadoEmergencia());
+        emergencia.setOnAction(event->{
+            r.setEstadoEmergencia(emergencia.isSelected()); //aca se habilita la exencion de pasajes
+        });
 
-consultar.setOnAction(event->{
-    if(fechaVentas.getText().isEmpty()){
-        resumen.setText("ingrese una fecha");
-    }
-    else{
-        gerente g=new gerente("gerente","","gerente");
-        resumen.setText(g.resVentas(r.getVentas(),fechaVentas.getText()));
-    }
-});
-        VBox layout=new VBox(10,titulo,new Label("destino"),comboDestino,new Label("fecha: "),fecha,new Label("hora: "),hora,crear,mensaje);
-        layout.getChildren().add(new Label("descuento especial"));
-layout.getChildren().add(descuento);
-layout.getChildren().add(aplicar);
+        Button consultar=new Button("consultar resumen");
+        Label resumen=new Label();
+        consultar.setOnAction(event->{
+            LocalDate dia=fecha.getValue();
+            resumen.setText(g.resVentas(r.getVentas(),dia+"")+"\n"+g.resVuelos(r.getVuelos(),dia));
+        });
 
-layout.getChildren().add(new Label("consulta de ventas diarias"));
-layout.getChildren().add(fechaVentas);
-layout.getChildren().add(consultar);
-layout.getChildren().add(resumen);
-        return layout;
+        HBox dia=new HBox(10,new Label("fecha"),fecha,consultar);
+        HBox horaVuelo=new HBox(10,new Label("hora"),hora,new Label("minuto"),minuto);
+        HBox desc=new HBox(10,rut,descuento,new Label("%"),aplicar);
+        HBox vuelo=new HBox(10,comboDestino,modelo,crear);
+        return new VBox(10,new Label("gestion de gerente"),dia,resumen,new Label("vuelo extraordinario"),horaVuelo,vuelo,
+                new Label("descuento especial"),desc,emergencia,mensaje);
     }
 }

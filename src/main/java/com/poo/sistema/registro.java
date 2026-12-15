@@ -11,6 +11,8 @@ public class registro {
     private ArrayList<encomienda> encomiendas;
     private ArrayList<venta> ventas;
     private double descGerente=0;
+    private String rutDescGerente=""; //aca guardo pa quien quedo el descuento
+    private boolean estadoEmergencia;
 
     public registro(ArrayList<destino> destinos){
         this.destinos=destinos;
@@ -46,12 +48,16 @@ public class registro {
     }
 
     public boolean existeCliente(String rut){ //este metodo recorre los clientes para verificar los ruts
+        return buscarCliente(rut)!=null;
+    }
+
+    public cliente buscarCliente(String rut){
         for (cliente c:clientes){
             if(c.getRut().equals(rut)){ //compara el rut con el de la lista existente
-                return true; //si coinciden devuelve el true para dejarlo como existente
+                return c; //devuelvo el mismo cliente que usan las reservas
             }
         }
-        return false;
+        return null;
     }
 
     public boolean agregarCliente(cliente cliente){ //si el cliente no existe osea el rut
@@ -60,6 +66,42 @@ public class registro {
         }
         clientes.add(cliente);
         return true; //si lo agrega retorna true
+    }
+
+    public boolean editarCliente(String rut, String nombre, int cant, boolean emergencia){
+        cliente c=buscarCliente(rut);
+        if (c==null){
+            return false;
+        }
+        if (nombre.isEmpty()){
+            return false;
+        }
+        if (cant<0){
+            return false;
+        }
+        c.setNombre(nombre); //edito el cliente que ya estaba en vez de cambiar el objeto
+        c.setCantVuelos(cant);
+        c.setEmergencia(emergencia);
+        return true;
+    }
+
+    public boolean eliminarCliente(String rut){
+        cliente c=buscarCliente(rut);
+        if (c==null){
+            return false;
+        }
+        for (pasaje p:pasajes){
+            if (p.getCliente().getRut().equals(rut)){ //si tiene una reserva todavia lo necesito
+                return false;
+            }
+        }
+        for (encomienda e:encomiendas){
+            if (e.getCliente().getRut().equals(rut)){
+                return false;
+            }
+        }
+        clientes.remove(c);
+        return true;
     }
 
     public void agregarVuelo(vuelo vuelo){
@@ -92,10 +134,46 @@ public class registro {
         return false;
     }
     public double getDescGerente(){
+        if (!rutDescGerente.isEmpty()){
+            return 0; //el descuento con rut se consulta pasando el cliente
+        }
         return descGerente;
     }
 
     public void setDescGerente(double descuento){
-        descGerente=descuento;
+        setDescGerente("", descuento); //este lo llama la pantalla que todavia no pide rut
+    }
+
+    void setDescGerente(String rut, double descuento){
+        if (descuento>=0){
+            if (descuento<=100){
+                descGerente=descuento;
+                rutDescGerente=rut;
+            }
+        }
+    }
+
+    public double descuentoPara(cliente c){
+        if (rutDescGerente.isEmpty()){
+            return descGerente;
+        }
+        if (rutDescGerente.equals(c.getRut())){
+            return descGerente;
+        }
+        return 0;
+    }
+
+    void usarDescGerente(cliente c){
+        if (descuentoPara(c)>0){
+            setDescGerente("",0); //se acaba al vender, si falla la venta queda pendiente
+        }
+    }
+
+    public boolean isEstadoEmergencia(){
+        return estadoEmergencia;
+    }
+
+    public void setEstadoEmergencia(boolean estadoEmergencia){
+        this.estadoEmergencia=estadoEmergencia;
     }
 }

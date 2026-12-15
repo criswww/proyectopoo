@@ -5,6 +5,16 @@ public class ventaPasajes {
      // Devuelve true si la venta se concretoy en caso contrario devuelve false, lo mismo que ventaEncomiendas
      //funciona casi exactamente igual que ventaEncomienda
     public static boolean vender(registro registro, asistente asistente, vuelo vuelo, cliente cliente, int numAsiento, String fecha, String mPago, double descGerente){
+        return vender(registro,asistente,vuelo,cliente,numAsiento,fecha,mPago);
+    }
+
+    public static boolean vender(registro registro, asistente asistente, vuelo vuelo, cliente cliente, int numAsiento, String fecha, String mPago){
+        if (mPago==null){
+            return false;
+        }
+        if (mPago.isEmpty()){ //si no hay medio de pago todavia no confirmo la venta
+            return false;
+        }
         if (numAsiento<1){//nos aseguramos que el asiento realmente exista
             return false;
         }
@@ -13,14 +23,20 @@ public class ventaPasajes {
         }
         
         asiento asiento=vuelo.getAsientos()[numAsiento-1];
-        pasaje pasaje=asistente.pasaje(vuelo, cliente, asiento); // El asistente crea el pasaje y el cliente debe confirmarlo
+        cliente guardado=registro.buscarCliente(cliente.getRut());
+        if (guardado!=null){
+            cliente=guardado; //si el rut ya estaba uso ese cliente y su historial
+        }
+        pasaje pasaje=asistente.pasaje(vuelo, cliente, asiento);
         if (!pasaje.confirmar()){
             return false;
         }
         int precio=pasaje.calcularPrecio();
-        venta venta=new venta(fecha, mPago, descuentos.calcular(cliente, descGerente, true)); // Se crea la venta aplicando el descuento correspondiente
+        double d=descuentos.calcular(cliente,registro.descuentoPara(cliente),true,registro.isEstadoEmergencia());
+        venta venta=new venta(fecha,mPago,d);
         venta.totalV(precio);
-        // Se guardan los datos en el registro y se suma un vuelo al cliente (para su descuento por frecuencia)
+        pasaje.setVenta(venta); //dejo la venta junto al servicio pa poder cancelarla despues
+        registro.usarDescGerente(cliente);
         registro.agregarCliente(cliente);
         cliente.sumarVuelo();
         registro.getPasajes().add(pasaje);

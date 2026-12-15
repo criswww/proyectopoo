@@ -11,7 +11,12 @@ public class gestionEncomiendas {
             return false;
         }
         encomienda encomienda=registro.getEncomiendas().get(posicion);
-        encomienda.getVuelo().agregarCarga(0-encomienda.getKg());
+        if (!encomienda.getVuelo().agregarCarga(0-encomienda.getKg())){
+            return false; //si no pude devolver los kilos dejo el registro como estaba
+        }
+        if (encomienda.getVenta()!=null){
+            registro.getVentas().remove(encomienda.getVenta());
+        }
         registro.getEncomiendas().remove(posicion);
         return true;
     }

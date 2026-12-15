@@ -4,6 +4,9 @@ import com.poo.sistema.registro;
 import com.poo.sistema.vuelo;
 
 import javafx.scene.control.Label;
+import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 public class vistaVuelos {
@@ -17,17 +20,39 @@ public class vistaVuelos {
         Label titulo=new Label("vuelos");
         Label lista=new Label();
 
-        String tx="";
+        TextField fecha=new TextField();
+        fecha.setPromptText("aaaa-mm-dd");
+        TextField hora=new TextField();
+        hora.setPromptText("HH:mm");
+        Button buscar=new Button("buscar");
+        buscar.setOnAction(event->{mostrar(lista,fecha.getText(),hora.getText());});
+        mostrar(lista,"","");
+        return new VBox(10,titulo,new HBox(10,fecha,hora,buscar),lista);
+    }
 
+    private void mostrar(Label lista, String fecha, String hora){
+        String tx="";
         for(vuelo v:r.getVuelos()){
-            tx=tx+"destino: "+v.getDestino().getNombre();
-            tx=tx+" /fecha: "+v.getFecha();
-            tx=tx+" /hora: "+v.getHora();
-            tx=tx+" /asientos disponibles: "+v.asientosDisp();
-            tx=tx+"\n";
+            boolean coincide=true; //si el filtro esta vacio dejo pasar el vuelo
+            if(!fecha.isEmpty()){
+                if(!fecha.equals(v.getFecha()+"")){
+                    coincide=false;
+                }
+            }
+            if(!hora.isEmpty()){
+                if(!hora.equals(v.getHora()+"")){
+                    coincide=false;
+                }
+            }
+            if(coincide){
+                tx=tx+v.getDestino().getNombre()+" / "+v.getFecha()+" / "+v.getHora();
+                tx=tx+" / asientos: "+v.asientosDisp()+" / carga: "+v.cargaDisp()+" kg\n";
+            }
+        }
+        if(tx.isEmpty()){
+            tx="no se encontraron vuelos";
         }
         lista.setText(tx);
-        return new VBox(10,titulo,lista);
     }
     
 }

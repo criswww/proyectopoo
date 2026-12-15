@@ -2,6 +2,7 @@ package com.poo.sistema;
 //integrantes cristobal cisterna y enzo paulone
 
 public class encomienda {
+    private venta venta; //la guardo aca pa encontrarla si se cancela
     private vuelo vuelo;
     private cliente cliente;
     private int kg;
@@ -19,6 +20,14 @@ public class encomienda {
 
     public cliente getCliente(){
         return cliente;
+    }
+
+    public venta getVenta(){
+        return venta;
+    }
+
+    public void setVenta(venta venta){
+        this.venta=venta;
     }
 
     public int getKg(){

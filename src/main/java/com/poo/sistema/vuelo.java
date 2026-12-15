@@ -76,6 +76,9 @@ public class vuelo {
     }
 
     public boolean agregarCarga(int kg){
+        if (kg<0-carga){ //al cancelar no puedo sacar mas kilos de los que tiene el avion
+            return false;
+        }
         if  (kg<=cargaDisp()){
             carga+=kg;
             return true;
@@ -84,6 +87,9 @@ public class vuelo {
     }
 
     public boolean reservarAsiento(asiento asiento){
+        if (!tieneAsiento(asiento)){
+            return false;
+        }
         if(asiento.isDisp()){//consulta si el asiento en si esta disponiible
             asiento.ocupado();//lo reserva dejandolo como ocupado
             asientosLibres--; //descuenta alcontador de asientos libres
@@ -93,9 +99,21 @@ public class vuelo {
     }
 
     public void cancelarAsiento(asiento asiento){
+        if (!tieneAsiento(asiento)){
+            return;
+        }
         if (!asiento.isDisp()){ //como el metodo de consulta era isDisp se usa ! para referirse al caso contrario
             asiento.libre(); //lo libera marcandolo como libre
             asientosLibres++; //lo agrega al contador
         }
+    }
+
+    private boolean tieneAsiento(asiento asiento){
+        for (asiento a:asientos){
+            if (a==asiento){ //comparo el asiento mismo pq otro avion puede tener el mismo numero
+                return true;
+            }
+        }
+        return false;
     }
 }
