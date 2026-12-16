@@ -21,7 +21,7 @@ public class App extends Application {
 
     private Stage ventana;
     private registro r; //dejamos las listas de registro en r
-    private  String usuario;
+    private String usuario;
     private String perfil;
 
     @Override
@@ -53,10 +53,10 @@ public class App extends Application {
         if (!perfil.equals("gerente")){
             menu.getChildren().remove(bGerente); //el asistente no usa ese menu
         }
-        
+
         BorderPane layout=new BorderPane();
         layout.setTop(new Label("aerochinquihue - "+usuario+" ("+perfil+")"));
-        layout.setLeft(menu);
+        layout.setLeft(menu); //este menu queda a la izquierda mientras cambia el centro
         layout.setCenter(inicio(layout));
 
         bInicio.setOnAction(event->{layout.setCenter(inicio(layout));});
@@ -76,7 +76,7 @@ public class App extends Application {
         });
 
         ventana.setScene(new Scene(layout,900,500));
-        
+
     }
 
     private VBox inicio(BorderPane layout){
@@ -101,7 +101,9 @@ public class App extends Application {
         if(tx.isEmpty()){
             tx="no hay vuelos cargados para hoy";
         }
-        VBox contenido=new VBox(10,new Label("inicio"),sesion,new HBox(10,pasajes,encomiendas,vuelos),
+        HBox accesos=new HBox(10,pasajes,encomiendas,vuelos);
+        accesos.setAlignment(Pos.CENTER);
+        VBox contenido=new VBox(10,new Label("inicio"),sesion,accesos,
                 new Label("vuelos de hoy"),new Label(tx));
         contenido.setAlignment(Pos.CENTER);
         return contenido;
@@ -113,14 +115,14 @@ public class App extends Application {
         Label selPerfil=new Label("seleccione perfil");
 
         TextField usuarioL=new TextField();
-        usuarioL.setPromptText("ingrese su nombre");
+        usuarioL.setPromptText("asistente01 o gerente01");
         ComboBox<String> comboPerfil=new ComboBox<>();
         comboPerfil.getItems().addAll("asistente","gerente");
         comboPerfil.setPromptText("seleccione un perfil");
 
         Button ingresar=new Button("ingresar");
         Label mensaje=new Label();
-        
+
         ingresar.setOnAction(event->{
             if (usuarioL.getText().isEmpty()){
                 mensaje.setText("ingrese su usuario");
@@ -136,7 +138,7 @@ public class App extends Application {
                 perfil=comboPerfil.getValue();
                 home();
             }
-            
+
         });
 
         VBox layout=new VBox(10,titulo,LUsuario,usuarioL,selPerfil,comboPerfil,ingresar,mensaje);
@@ -154,60 +156,48 @@ public class App extends Application {
         return nombre.equals("asistente01");
     }
 
-private VBox vista(String nombre){
-    if(nombre.equals("clientes")){
-        VBox contenido=new vistaClientes(r).crear();
+    private VBox vista(String nombre){
+        VBox contenido;
+        if(nombre.equals("clientes")){
+            contenido=new vistaClientes(r).crear();
+        }
+        else if(nombre.equals("vuelos")){
+            contenido=new vistaVuelos(r).crear();
+        }
+        else if(nombre.equals("destinos")){
+            contenido=new vistaDestinos(r).crear();
+        }
+        else if(nombre.equals("gerente")){
+            if (!perfil.equals("gerente")){
+                return new VBox(new Label("acceso no permitido"));
+            }
+            contenido=new wGerente(r).crear();
+        }
+        else if(nombre.equals("comprar pasajes")){
+            contenido=new wPasaje().crear(r,usuario,perfil);
+        }
+        else if(nombre.equals("enviar encomienda")){
+            contenido=new wEncomienda().crear(r,usuario,perfil);
+        }
+        else if(nombre.equals("gestion de pasajes")){
+            contenido=new wGestionPasajes(r).crear();
+        }
+        else if(nombre.equals("gestion de encomiendas")){
+            contenido=new wGestionEncomiendas(r).crear();
+        }
+        else if(nombre.equals("ventas")){
+            contenido=new vistaVentas(r).crear();
+        }
+        else{
+            contenido=new VBox(new Label(nombre));
+        }
+        contenido.setMaxWidth(630); //asi queda espacio entre los campos y los botones del menu
         contenido.setAlignment(Pos.CENTER);
         return contenido;
     }
-    else if(nombre.equals("vuelos")){
-        VBox contenido=new vistaVuelos(r).crear();
-        contenido.setAlignment(Pos.CENTER);
-        return contenido;
-    }
-    else if(nombre.equals("destinos")){
-        VBox contenido=new vistaDestinos(r).crear();
-        contenido.setAlignment(Pos.CENTER);
-        return contenido;
-    }
-else if(nombre.equals("gerente")){
-    if (!perfil.equals("gerente")){
-        return new VBox(new Label("acceso no permitido"));
-    }
-    VBox contenido=new wGerente(r).crear();
-    contenido.setAlignment(Pos.CENTER);
-    return contenido;
-}
-else if(nombre.equals("comprar pasajes")){
-    VBox contenido=new wPasaje().crear(r,usuario,perfil);
-    contenido.setAlignment(Pos.CENTER);
-    return contenido;
-}
-else if(nombre.equals("enviar encomienda")){
-    VBox contenido=new wEncomienda().crear(r,usuario,perfil);
-    contenido.setAlignment(Pos.CENTER);
-    return contenido;
-}
-else if(nombre.equals("gestion de pasajes")){
-    VBox contenido=new wGestionPasajes(r).crear();
-    contenido.setAlignment(Pos.CENTER);
-    return contenido;
-}
-else if(nombre.equals("gestion de encomiendas")){
-    VBox contenido=new wGestionEncomiendas(r).crear();
-    contenido.setAlignment(Pos.CENTER);
-    return contenido;
-}
-else if(nombre.equals("ventas")){
-    VBox contenido=new vistaVentas(r).crear();
-    contenido.setAlignment(Pos.CENTER);
-    return contenido;
-}
-    return new VBox(new Label(nombre));
-}       
 
     public static void main(String[] args) {
         launch(args);
-        
+
     }
 }

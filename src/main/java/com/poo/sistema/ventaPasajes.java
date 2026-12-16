@@ -2,8 +2,7 @@ package com.poo.sistema;
 //integrantes cristobal cisterna y enzo paulone
 public class ventaPasajes {
 
-     // Devuelve true si la venta se concretoy en caso contrario devuelve false, lo mismo que ventaEncomiendas
-     //funciona casi exactamente igual que ventaEncomienda
+    //las pantallas consultan el descuento que autorizo el gerente en el registro
     public static boolean vender(registro registro, asistente asistente, vuelo vuelo, cliente cliente, int numAsiento, String fecha, String mPago, double descGerente){
         return vender(registro,asistente,vuelo,cliente,numAsiento,fecha,mPago);
     }
@@ -22,6 +21,13 @@ public class ventaPasajes {
             return false;
         }
         
+        for (pasaje p:registro.getPasajes()){
+            if (p.getVuelo()==vuelo){ //puede viajar otro dia al mismo destino
+                if (p.getCliente().getRut().equals(cliente.getRut())){
+                    return false; //ya tiene un pasaje en este vuelo
+                }
+            }
+        }
         asiento asiento=vuelo.getAsientos()[numAsiento-1];
         cliente guardado=registro.buscarCliente(cliente.getRut());
         if (guardado!=null){

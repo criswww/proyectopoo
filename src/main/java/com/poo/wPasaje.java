@@ -80,7 +80,7 @@ public class wPasaje {
                         precio.setText("");
                     }
                     else{
-                        mensaje.setText("el asiento ya no esta disponible");
+                        mensaje.setText("revise si el rut ya tiene pasaje en este vuelo o si el asiento esta ocupado");
                     }
                 }
             }

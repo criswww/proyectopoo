@@ -100,6 +100,9 @@ public class registro {
                 return false;
             }
         }
+        if (rutDescGerente.equals(rut)){
+            setDescGerente("",0); //si se borra el cliente tambien saco su descuento pendiente
+        }
         clientes.remove(c);
         return true;
     }
@@ -141,7 +144,7 @@ public class registro {
     }
 
     public void setDescGerente(double descuento){
-        setDescGerente("", descuento); //este lo llama la pantalla que todavia no pide rut
+        setDescGerente("", descuento); //esta version recibe solo el porcentaje
     }
 
     void setDescGerente(String rut, double descuento){
